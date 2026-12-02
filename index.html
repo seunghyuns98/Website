@@ -307,19 +307,10 @@
         </li>
         <li>
           <div class="pub-thumb widget">
-            <div class="flip" id="dymos-flip">
-              <div class="face front">
-                <div class="compare" data-base="assets/img/dymos_base.mp4" data-ours="assets/img/dymos_ours.mp4"
-                     tabindex="0" role="slider" aria-label="Baseline versus DyMoS"
-                     aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></div>
-                <div class="foot"><span>Baseline</span><span class="arrow"></span><span>DyMoS</span></div>
-              </div>
-              <div class="face back">
-                <div class="stack" data-videos="assets/img/dymos_step0.mp4,assets/img/dymos_step1.mp4,assets/img/dymos_step2.mp4,assets/img/dymos_step3.mp4"></div>
-                <div class="foot"><span>Static</span><input type="range" class="stack-range" min="0" max="3" step="1" value="0" aria-label="Static to dynamic"><span>Dynamic</span></div>
-              </div>
+            <div class="face">
+              <div class="stack" data-videos="assets/img/dymos_step0.mp4,assets/img/dymos_step1.mp4,assets/img/dymos_step2.mp4,assets/img/dymos_step3.mp4"></div>
+              <div class="foot"><span>Static</span><input type="range" class="stack-range" min="0" max="3" step="1" value="0" aria-label="Static to dynamic"><span>Dynamic</span></div>
             </div>
-            <button type="button" class="flip-btn" data-target="dymos-flip" aria-label="Switch view" title="Switch view"><i class="bi bi-arrow-counterclockwise"></i></button>
           </div>
           <div class="pub-body">
             <h3 class="pub-title">Rebalancing Reference Frame Dominance to Improve Motion in Image-to-Video Models</h3>
