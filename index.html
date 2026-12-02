@@ -236,10 +236,8 @@
         <li>
           <div class="pub-thumb widget">
             <div class="face">
-              <div class="compare" data-base="assets/img/acg_pm_crowdes.mp4" data-ours="assets/img/acg_pm_ours.mp4"
-                   tabindex="0" role="slider" aria-label="CrowdES versus ACG"
-                   aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></div>
-              <div class="foot"><span>CrowdES</span><span class="arrow"></span><span>ACG</span></div>
+              <div class="stack" data-videos="assets/img/acg_labels.mp4"></div>
+              <div class="foot"><span>Generated crowd, labelled by pedestrian attribute</span></div>
             </div>
           </div>
           <div class="pub-body">
@@ -256,10 +254,8 @@
         <li>
           <div class="pub-thumb widget">
             <div class="face">
-              <div class="compare" data-base="assets/img/eps_bottle_base.mp4" data-ours="assets/img/eps_bottle_ours.mp4"
-                   tabindex="0" role="slider" aria-label="Baseline versus Epsilon Tilde"
-                   aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></div>
-              <div class="foot"><span>Baseline</span><span class="arrow"></span><span>Ours</span></div>
+              <div class="stack" data-videos="assets/img/eps_bottle_split.mp4"></div>
+              <div class="foot"><span>&pi;<sub>0.5</sub> baseline</span><span class="arrow"></span><span>+ Ours</span></div>
             </div>
           </div>
           <div class="pub-body">
@@ -288,10 +284,8 @@
         <li>
           <div class="pub-thumb widget">
             <div class="face">
-              <div class="compare" data-base="assets/img/ctrl_without.mp4" data-ours="assets/img/ctrl_with.mp4"
-                   tabindex="0" role="slider" aria-label="Without control versus Ctrl-CWM"
-                   aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></div>
-              <div class="foot"><span>Without</span><span class="arrow"></span><span>Controlled</span></div>
+              <div class="stack" data-videos="assets/img/ctrl_avoid_split.mp4"></div>
+              <div class="foot"><span>No control</span><span class="arrow"></span><span>Avoid the zone</span></div>
             </div>
           </div>
           <div class="pub-body">
@@ -326,21 +320,8 @@
         <li>
           <div class="pub-thumb widget">
             <div class="face">
-              <div class="swap">
-                <div class="compare is-on" data-base="text:Dolly-in, then truck-left."
-                     data-ours="assets/img/tri_text.mp4" data-left="Reference" data-right="TriMotion"
-                     title="The camera starts with a steady dolly-in motion, moving forward at a consistent pace. As the sequence progresses, a smooth truck-left motion begins. Throughout the transition, the dolly-in continues at a reduced rate, blending both movements to the end of the shot."
-                     tabindex="0" role="slider" aria-label="Text reference versus TriMotion output"
-                     aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></div>
-                <div class="compare" data-base="assets/img/tri_ref_video.mp4"
-                     data-ours="assets/img/tri_video.mp4" data-left="Reference" data-right="TriMotion"
-                     tabindex="0" role="slider" aria-label="Video reference versus TriMotion output"
-                     aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></div>
-                <div class="compare" data-base="assets/img/tri_ref_pose.mp4"
-                     data-ours="assets/img/tri_pose.mp4" data-left="Reference" data-right="TriMotion"
-                     tabindex="0" role="slider" aria-label="Pose reference versus TriMotion output"
-                     aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></div>
-              </div>
+              <div class="stack" data-cycle="4000"
+                   data-videos="assets/img/tri_pip_text.mp4,assets/img/tri_pip_video.mp4,assets/img/tri_pip_pose.mp4"></div>
               <div class="foot seg" role="tablist" aria-label="Reference modality">
                 <button type="button" class="seg-btn is-on" role="tab" aria-selected="true">Text</button>
                 <button type="button" class="seg-btn" role="tab" aria-selected="false">Video</button>
@@ -860,6 +841,22 @@
         }
         wireSegments(el.parentNode, show);
         makeGroup(vids, el);
+
+        // step through the tabs on a timer until someone picks one
+        var cycle = parseInt(el.getAttribute("data-cycle"), 10);
+        var btns = el.parentNode.querySelectorAll(".seg-btn");
+        if (cycle && btns.length > 1) {
+          var cur = 0, auto = true;
+          each(btns, function (b, i) {
+            b.addEventListener("click", function (e) {
+              cur = i;
+              if (e.isTrusted) auto = false;
+            });
+          });
+          setInterval(function () {
+            if (auto && el.__group.running) btns[(cur + 1) % btns.length].click();
+          }, cycle);
+        }
       });
 
       // ---- flip cards: only the face you can see is allowed to run ----
