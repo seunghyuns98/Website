@@ -269,6 +269,12 @@ h1 {
 
 .more-toggle:checked ~ .news > li { display: flex; }
 
+/* publications: the recent ones and first-author papers stay up; the rest
+   carry .pub-more and wait behind the button, keeping their place in order */
+.pubs > li.pub-more { display: none; }
+
+.more-toggle:checked ~ .pubs > li.pub-more { display: flex; }
+
 .more-btn {
   display: inline-block;
   margin-top: 1.25rem;
